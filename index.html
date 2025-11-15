@@ -1,0 +1,41 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mood Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Mood Tracker</h1>
+    <p class="subtitle">How are you feeling today?</p>
+    <h6>"There is no separation of mind and emotions; emotions, thinking, and learning are all linked." - Eric Jensen</h6>
+
+    <button onclick="goToJournalPage()" style="margin: 10px 0;">📔 View My Journal</button>
+    <br>
+    <br>
+    <div class="mood-buttons">
+        <button onclick="recordMood('happy')">😊 Happy</button>
+         <button onclick="recordMood('peaceful')">🙏 Peaceful</button>
+         <button onclick="recordMood('sad')">🙁 Sad</button>
+         <button onclick="recordMood('anxious')">😥 Anxious</button>
+         <button onclick="recordMood('angry')">😡 Angry</button>
+         <button onclick="recordMood('tired')">🫩 Tired</button>
+         <button onclick="recordMood('excited')">🥳 Excited</button>
+    </div>
+    <br>
+    <div id="output" class="output-box">
+        <p class="question">Select a mood to record your feelings 💭</p>
+    </div>
+
+    <div id="journalSec" class="journal-section" style="display:none;">
+        <h2>Journal Entry</h2>
+        <textarea id="journalPrompt" placeholder="Write about your feelings..."></textarea>
+        <br>
+        <button onclick="saveJournal()">Save Entry</button>
+        <button onclick="resetJournal()">Reset</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

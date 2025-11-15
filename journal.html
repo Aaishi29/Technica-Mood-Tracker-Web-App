@@ -1,0 +1,121 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Journal - Mood Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .journal-entry {
+           width: 80%;
+           background: #f9f9f9;
+           padding: 20px;
+           margin: 20px auto;  
+           border-radius: 10px;
+           font-size: 20px;
+           border-left: 5px solid #4530a3;
+        }
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .mood-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+        .entry-date {
+            color: #666;
+            font-size: 20px;
+        }
+        .entry-text {
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        .entry-affirmation {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 5px;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 20px;
+        }
+        .back-button {
+            margin: 20px 0;
+        }
+        .no-entries {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Journal Entries</h1>
+    <button class="back-button" onclick="window.location.href='index.html'">← Back to Mood Tracker</button>
+    
+    <div id="entriesContainer"></div>
+
+    <script>
+        
+        function getMoodEmoji(mood) {
+            const emojis = {
+                happy: '😊',
+                peaceful: '🙏',
+                sad: '🙁',
+                anxious: '😥',
+                angry: '😡',
+                tired: '😴',
+                excited: '🥳'
+            };
+            return emojis[mood] || '😊';
+        }
+
+     
+        function getMoodColor(mood) {
+            const colors = {
+                happy: '#FFD700',
+                peaceful: '#87CEEB',
+                sad: '#4682B4',
+                anxious: '#FFA500',
+                angry: '#FF6347',
+                tired: '#9370DB',
+                excited: '#FF1493'
+            };
+            return colors[mood] || '#4CAF50';
+        }
+
+    
+        function displayEntries() {
+            const entriesData = sessionStorage.getItem('journalEntries');
+            const entries = entriesData ? JSON.parse(entriesData) : [];
+            const container = document.getElementById('entriesContainer');
+
+            if (entries.length === 0) {
+                container.innerHTML = '<div class="no-entries"><h2>No journal entries yet</h2><p>Start tracking your mood to see your entries here!</p></div>';
+                return;
+            }
+
+
+            entries.sort((a, b) => b.timestamp - a.timestamp);
+
+            container.innerHTML = entries.map(entry => `
+                <div class="journal-entry">
+                    <div class="entry-header">
+                        <span class="mood-badge" style="background-color: ${getMoodColor(entry.mood)}">
+                            ${getMoodEmoji(entry.mood)} ${entry.mood}
+                        </span>
+                        <span class="entry-date">${entry.date}</span>
+                    </div>
+                    <div class="entry-text">${entry.entry}</div>
+                    <div class="entry-affirmation">💭 ${entry.affirmation}</div>
+                </div>
+            `).join('');
+        }
+
+
+        displayEntries();
+    </script>
+</body>
+</html>

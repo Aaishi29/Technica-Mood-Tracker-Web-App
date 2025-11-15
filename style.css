@@ -1,0 +1,69 @@
+body {
+    font-family: "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 20x;
+    background-color: #b0d6ec;
+    text-align:center;
+    
+}
+/* Title style */
+h1 {
+    color: #4530a3;
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+/* Buttons style */
+button {
+    font-size: 25px;
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+p {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+h6 {
+    background: #ecece7;
+    padding: 10px;
+    padding-left: 10px;
+    border-radius: 10px;
+    font-size: 32px;
+    font-style: italic;
+    font-family: 'Times New Roman', Times, serif;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    margin: 20px auto;
+    color: #9e039e;
+    width: 80%;           
+ 
+}
+
+#journalPrompt {
+    width: 80%;          
+    min-height: 200px;    
+    padding: 25px;        
+    font-size: 20px;       
+    font-family: inherit;  
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    resize: vertical;     
+    box-sizing: border-box;
+}
+
+#output {
+    margin-top: 25px;
+    font-size: 25px;
+}
+
+h2 {
+    color: #4530a3;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
